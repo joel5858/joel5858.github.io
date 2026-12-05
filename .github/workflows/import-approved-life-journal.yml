@@ -1,0 +1,43 @@
+name: Prepare the approved Life Journal release
+
+on:
+  push:
+    branches: [prepare-life-journal-20261205]
+    paths: [.github/workflows/import-approved-life-journal.yml]
+
+permissions:
+  contents: write
+
+jobs:
+  prepare:
+    if: github.repository == 'joel5858/joel5858.github.io'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+      - name: Copy the signed game directory into a separate candidate branch
+        shell: bash
+        run: |
+          set -euo pipefail
+          base=0e6c146247f3694d5efba965daf28dc2b3e594df
+          approved=a4815d80fc393a63248e4adca16d8e9eaf82fc4b
+          signed_tree=30c9eae1f3769c938aa8d89e98619b56b83d0d65
+          candidate=life-journal-candidate-3fd68e9
+
+          git fetch --no-tags --depth=1 origin refs/heads/main
+          test "$(git rev-parse FETCH_HEAD)" = "$base"
+          git -c http.https://github.com/.extraheader= fetch --no-tags --depth=1 \
+            https://github.com/linweixiong/linweixiong.github.io.git "$approved"
+          test "$(git rev-parse "$approved:life-journal")" = "$signed_tree"
+
+          export GIT_INDEX_FILE="$RUNNER_TEMP/life-journal-release.index"
+          git read-tree "$base"
+          git read-tree --prefix=life-journal/ "$signed_tree"
+          marker=$(printf '\n' | git hash-object -w --stdin)
+          git update-index --add --cacheinfo "100644,$marker,.nojekyll"
+          tree=$(git write-tree)
+          test "$(git rev-parse "$tree:life-journal")" = "$signed_tree"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$tree" -p "$base" -m 'Publish the approved Life Journal build')
+          git push origin "$commit:refs/heads/$candidate"
