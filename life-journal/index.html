@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="zh-CN" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#101021">
+  <title>忽然而已 · 互动人生年鉴</title>
+  <link rel="icon" type="image/svg+xml" href="./assets/journal-mark.svg">
+  <link rel="stylesheet" href="./style.css?v=20261127-currency">
+  <link rel="stylesheet" href="./desk.css?v=20261127-currency">
+  <link rel="preload" as="font" type="font/woff2" href="./assets/fusion-hans.woff2" crossorigin>
+  <link rel="stylesheet" href="./night-base.css?v=20261129-rebirth">
+  <link rel="stylesheet" href="./night-game.css?v=20261127-stories">
+  <link rel="stylesheet" href="./stage.css?v=20261129-local-pages">
+</head>
+<body>
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="masthead">
+    <div class="mast-inner">
+      <div class="brand"><span class="journal-mark" aria-hidden="true"></span><span>忽然而已</span></div>
+      <div class="mast-actions"><span class="save-status" id="saveStatus" role="status"></span>
+        <details id="preferences" class="preferences"><summary class="text-btn">设置</summary>
+          <div class="pref-panel"><h2>阅读与声音</h2>
+            <label class="pref-row"><span>深夜配色</span><input id="darkMode" type="checkbox" checked></label>
+            <label class="pref-row"><span>原创轻音乐</span><input id="musicOn" type="checkbox"></label>
+            <label class="pref-volume" for="musicVolume">音乐音量 <output id="volumeText" for="musicVolume">25%</output></label>
+            <input id="musicVolume" type="range" min="0" max="100" value="25">
+            <small id="audioNotice" role="status"></small>
+            <button class="secondary" type="button" id="leaveLife" data-action="restart" hidden>离开，返回首页</button>
+          </div>
+        </details><button class="text-btn" type="button" data-action="help">玩法说明</button>
+      </div>
+    </div>
+  </header>
+  <div class="notice" id="notice" role="status" hidden></div>
+  <main id="main" tabindex="-1"></main>
+  <button type="button" id="miniClock" class="mini-clock" data-action="timeTop" title="返回人生时钟" hidden></button>
+  <footer class="foot"><span>忽然而已</span><a href="?chapter=world">各国故事</a><a href="./world-sources.html" target="_blank" rel="noopener">人口数据与故事背景</a></footer>
+  <dialog id="dialog" aria-labelledby="dialogTitle"><div class="dialog-inner"><h2 id="dialogTitle"></h2><p id="dialogText"></p><a id="dialogSources" href="./world-sources.html" target="_blank" rel="noopener" hidden>查看世界人口资料来源</a><div class="dialog-actions"><button class="secondary" type="button" id="dialogCancel">返回</button><button class="primary" type="button" id="dialogOk">确定</button></div></div></dialog>
+  <noscript>请启用浏览器 JavaScript，以开始或继续这段人生。</noscript>
+  <script src="./world-data.js"></script>
+  <script src="./world-cohorts-playable.js?v=20261127-countries"></script>
+  <script src="./life-world.js?v=20261128-dhaka"></script>
+  <script src="./content.js"></script>
+  <script src="./chapters.js"></script>
+  <script src="./living-data.js"></script>
+  <script src="./country-stories.js?v=20261128-dhaka"></script>
+  <script src="./place-lives.js?v=20261129-local-pages"></script>
+  <script src="./place-lives-east.js?v=20261129-local-pages"></script>
+  <script src="./place-lives-west.js?v=20261129-local-pages"></script>
+  <script src="./place-seasons-east.js?v=20261129-local-pages"></script>
+  <script src="./place-seasons-west.js?v=20261129-local-pages"></script>
+  <script src="./place-crossroads.js?v=20261129-local-pages"></script>
+  <script src="./stories-egypt.js"></script>
+  <script src="./stories-india-brazil.js"></script>
+  <script src="./stories-indonesia-nigeria.js"></script>
+  <script src="./stories-pakistan-bangladesh.js?v=20261128-dhaka"></script>
+  <script src="./stories-review-households.js"></script>
+  <script src="./stories-india-life.js?v=20261128-events"></script>
+  <script src="./stories-review-cities.js?v=20261127-round2"></script>
+  <script src="./stories-review-africa-indonesia.js"></script>
+  <script src="./stories-japan.js"></script>
+  <script src="./stories-germany.js"></script>
+  <script src="./stories-mexico.js"></script>
+  <script src="./world-chapters.js?v=20261128-world"></script>
+  <script src="./legacy-currencies.js?v=20261127-currency"></script>
+  <script src="./finance.js?v=20261127-round2"></script>
+  <script src="./life-family.js?v=20261128-world"></script>
+  <script src="./thread-friends.js?v=20261127-countries"></script>
+  <script src="./thread-home.js"></script>
+  <script src="./thread-chance.js"></script>
+  <script src="./keepsakes.js?v=20261127-lived"></script>
+  <script src="./engine.js?v=20261129-local-pages"></script>
+  <script src="./desk.js?v=20261127-countries"></script>
+  <script src="./clock.js?v=20261127-night"></script>
+  <script src="./preferences.js?v=20261127-night"></script>
+  <script src="./stage-stories.js?v=20261129-local-pages"></script>
+  <script src="./story-frames.js?v=20261128-events"></script>
+  <script src="./place-art.js?v=20261129-local-pages"></script>
+  <script src="./event-inserts.js?v=20261129-art-loading"></script>
+  <script src="./india-direction.js?v=20261128-events"></script>
+  <script src="./india-art.js?v=20261128-events"></script>
+  <script src="./childhood-art.js?v=20261129-art-audit"></script>
+  <script src="./bangladesh-art.js?v=20261128-dhaka2"></script>
+  <script src="./nga-child-direction.js?v=20261129-actors"></script>
+  <script src="./nga-child-art.js?v=20261129-actors-2"></script>
+  <script src="./world-poses.js?v=20261128-world"></script>
+  <script src="./world-sample-cast.js?v=20261129"></script>
+  <script src="./world-cast.js?v=20261128-world"></script>
+  <script src="./world-direction.js?v=20261128-world"></script>
+  <script src="./world-last-regions.js?v=20261129"></script>
+  <script src="./world-motion.js?v=20261128-world"></script>
+  <script src="./world-sound.js?v=20261128-world"></script>
+  <script src="./stage-art.js?v=20261129-art-loading"></script>
+  <script src="./stage-view.js?v=20261129-art-audit"></script>
+  <script src="./app.js?v=20261129-art-audit"></script>
+</body>
+</html>
